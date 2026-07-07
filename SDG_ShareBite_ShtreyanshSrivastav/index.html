@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareBite - Rescue Surplus Food, End Hunger | SDG 2 Zero Hunger Solution</title>
+    <meta name="description" content="ShareBite is a sustainable web platform that connects local restaurants, grocery stores, and households with surplus food to charities, shelters, and individuals in need. Supporting UN SDG 2: Zero Hunger.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="app-header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-bowl-food"></i>
+                </div>
+                <span>Share<span class="logo-highlight">Bite</span></span>
+            </a>
+            
+            <nav class="main-nav" id="mainNav">
+                <a href="#dashboard" class="nav-link active"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                <a href="#explore" class="nav-link"><i class="fa-solid fa-utensils"></i> Browse Food</a>
+                <a href="#map-section" class="nav-link"><i class="fa-solid fa-map-location-dot"></i> Rescue Map</a>
+                <a href="#donate" class="nav-link btn-donate-nav"><i class="fa-solid fa-circle-plus"></i> Share Surplus</a>
+                <a href="#sdg-info" class="nav-link"><i class="fa-solid fa-globe"></i> SDG 2 Goal</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="user-role-toggle">
+                    <span class="role-label">Mode:</span>
+                    <button class="role-btn active" id="btnRoleRecipient" data-role="recipient" title="Browse and claim surplus food">
+                        <i class="fa-solid fa-hand-holding-heart"></i> Shelter / Recipient
+                    </button>
+                    <button class="role-btn" id="btnRoleDonor" data-role="donor" title="Post surplus food donations">
+                        <i class="fa-solid fa-store"></i> Restaurant / Donor
+                    </button>
+                </div>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-main">
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="sdg-badge"><i class="fa-solid fa-seedling"></i> Supporting UN Sustainable Goal 2: Zero Hunger</div>
+                <h1>Rescuing Surplus Food.<br><span class="gradient-text">Feeding Our Community.</span></h1>
+                <p>Every year, one-third of all food produced goes to waste while millions go hungry. ShareBite connects local businesses and neighbors to share excess food in real-time, redirecting perfect meals to those who need them most.</p>
+                <div class="hero-actions">
+                    <a href="#explore" class="btn btn-primary btn-large"><i class="fa-solid fa-magnifying-glass"></i> Find Available Food</a>
+                    <a href="#donate" class="btn btn-secondary btn-large btn-trigger-donate"><i class="fa-solid fa-hand-holding-hand"></i> Donate Surplus Food</a>
+                </div>
+            </div>
+            <div class="hero-stats-quick">
+                <div class="quick-stat">
+                    <i class="fa-solid fa-scale-balanced text-amber"></i>
+                    <div>
+                        <span class="quick-stat-num">1,824 kg</span>
+                        <span class="quick-stat-label">Food Saved Today</span>
+                    </div>
+                </div>
+                <div class="quick-stat">
+                    <i class="fa-solid fa-people-roof text-emerald"></i>
+                    <div>
+                        <span class="quick-stat-num">4,350+</span>
+                        <span class="quick-stat-label">Meals Shared</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notification Banner -->
+        <div id="toastNotification" class="toast hidden">
+            <div class="toast-content">
+                <i class="fa-solid fa-circle-check toast-icon"></i>
+                <div class="toast-message">
+                    <h4 id="toastTitle">Success!</h4>
+                    <p id="toastText">Action completed successfully.</p>
+                </div>
+            </div>
+            <button class="toast-close" id="toastClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="dashboard-section section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Real-time Impact</span>
+                    <h2>Community Impact Hub</h2>
+                    <p class="section-desc">Track how our collective actions are directly reducing food waste and supporting local nutritional security in real-time.</p>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card glass-panel animate-up">
+                        <div class="metric-icon bg-amber-soft">
+                            <i class="fa-solid fa-cubes-stacked text-amber"></i>
+                        </div>
+                        <div class="metric-details">
+                            <span class="metric-value" id="valMealsRescued">14,280</span>
+                            <span class="metric-label">Total Meals Shared</span>
+                        </div>
+                        <div class="metric-footer">
+                            <span class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +12% this week</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glass-panel animate-up" style="animation-delay: 0.1s;">
+                        <div class="metric-icon bg-emerald-soft">
+                            <i class="fa-solid fa-leaf text-emerald"></i>
+                        </div>
+                        <div class="metric-details">
+                            <span class="metric-value" id="valCo2Saved">35,700</span>
+                            <span class="metric-label">CO₂ Offset (kg)</span>
+                        </div>
+                        <div class="metric-footer">
+                            <span class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> equivalent to 1,600+ trees</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glass-panel animate-up" style="animation-delay: 0.2s;">
+                        <div class="metric-icon bg-blue-soft">
+                            <i class="fa-solid fa-house-chimney-user text-blue"></i>
+                        </div>
+                        <div class="metric-details">
+                            <span class="metric-value" id="valPartners">186</span>
+                            <span class="metric-label">Active Partners & Donors</span>
+                        </div>
+                        <div class="metric-footer">
+                            <span>42 local restaurants & grocers</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glass-panel animate-up" style="animation-delay: 0.3s;">
+                        <div class="metric-icon bg-purple-soft">
+                            <i class="fa-solid fa-fill-drip text-purple"></i>
+                        </div>
+                        <div class="metric-details">
+                            <span class="metric-value" id="valActiveClaims">14</span>
+                            <span class="metric-label">Rescues In-Progress</span>
+                        </div>
+                        <div class="metric-footer">
+                            <span class="pulse-indicator"></span> <span>Active pickups happening now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Goals Progress -->
+                <div class="goals-container glass-panel animate-up" style="animation-delay: 0.4s;">
+                    <div class="goals-header">
+                        <h3><i class="fa-solid fa-trophy text-amber"></i> Weekly Community Goal</h3>
+                        <span class="goal-deadline">Ends in 2 days</span>
+                    </div>
+                    <div class="goal-progress-bar">
+                        <div class="goal-fill" style="width: 78.5%">
+                            <span class="goal-percentage">78.5%</span>
+                        </div>
+                    </div>
+                    <div class="goals-footer">
+                        <span><strong>3,925 / 5,000 meals rescued</strong> this week</span>
+                        <span>Help us reach our target and feed 5,000 families!</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explore Food Listings Section -->
+        <section id="explore" class="explore-section section-padding bg-light">
+            <div class="container">
+                <div class="section-header-split">
+                    <div>
+                        <span class="section-subtitle">Rescue Platform</span>
+                        <h2>Available Food Near You</h2>
+                        <p class="section-desc">Browse local surplus donations available for immediate pickup. Reserving a listing commits you to pick it up.</p>
+                    </div>
+                    <div class="filter-controls-container">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="foodSearchInput" placeholder="Search by restaurant, address, or item...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters Strip -->
+                <div class="filters-strip">
+                    <div class="filter-group">
+                        <span class="filter-title"><i class="fa-solid fa-filter"></i> Category:</span>
+                        <div class="filter-tags" id="categoryFilters">
+                            <button class="filter-tag active" data-category="all">All</button>
+                            <button class="filter-tag" data-category="cooked">Cooked Meals</button>
+                            <button class="filter-tag" data-category="groceries">Groceries</button>
+                            <button class="filter-tag" data-category="bakery">Bakery & Cafe</button>
+                            <button class="filter-tag" data-category="fresh">Fruits & Veg</button>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-title"><i class="fa-solid fa-leaf"></i> Dietary:</span>
+                        <div class="filter-tags" id="dietaryFilters">
+                            <button class="filter-tag active" data-diet="all">All</button>
+                            <button class="filter-tag" data-diet="veg">Vegetarian</button>
+                            <button class="filter-tag" data-diet="vegan">Vegan</button>
+                            <button class="filter-tag" data-diet="nonveg">Non-Veg</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Listings and Map Split Grid -->
+                <div class="listings-map-layout">
+                    <!-- Listings List -->
+                    <div class="listings-container">
+                        <div class="listings-status-bar">
+                            <span id="listingsCount">Showing 6 available offers</span>
+                            <div class="sort-selector">
+                                <label for="sortBy">Sort By:</label>
+                                <select id="sortBy">
+                                    <option value="expiry">Soonest Expiration</option>
+                                    <option value="distance">Nearest Distance</option>
+                                    <option value="quantity">Largest Quantity</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Grid -->
+                        <div class="listings-grid" id="listingsGrid">
+                            <!-- Cards will be dynamically injected by app.js -->
+                            <div class="loading-spinner">
+                                <i class="fa-solid fa-circle-notch fa-spin"></i> Loading listings...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulated Visual Map Section -->
+                    <div id="map-section" class="map-container-panel glass-panel">
+                        <div class="map-header">
+                            <h3><i class="fa-solid fa-map-location-dot text-emerald"></i> Live Rescue Map</h3>
+                            <span class="map-legend"><span class="legend-dot green"></span> Donors Nearby</span>
+                        </div>
+                        
+                        <!-- Visual Interactive SVG Map -->
+                        <div class="simulated-map" id="simulatedMap">
+                            <!-- Overlay markers will be dynamically placed by app.js -->
+                            <svg class="map-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Simulated roads / districts -->
+                                <rect width="800" height="600" fill="#f1f5f9" rx="8" />
+                                <!-- Neighborhood parks -->
+                                <rect x="50" y="50" width="200" height="120" fill="#e2e8f0" rx="20" opacity="0.6"/>
+                                <path d="M 600,100 Q 700,120 750,250 L 700,450 Q 550,300 600,100 Z" fill="#e2e8f0" opacity="0.5"/>
+                                <!-- Simulated main street grids -->
+                                <line x1="0" y1="200" x2="800" y2="200" stroke="#cbd5e1" stroke-width="24" />
+                                <line x1="0" y1="420" x2="800" y2="420" stroke="#cbd5e1" stroke-width="16" />
+                                <line x1="300" y1="0" x2="300" y2="600" stroke="#cbd5e1" stroke-width="20" />
+                                <line x1="550" y1="0" x2="550" y2="600" stroke="#cbd5e1" stroke-width="14" />
+                                <!-- Secondary streets -->
+                                <line x1="120" y1="0" x2="120" y2="600" stroke="#cbd5e1" stroke-width="8" opacity="0.5"/>
+                                <line x1="0" y1="90" x2="800" y2="90" stroke="#cbd5e1" stroke-width="8" opacity="0.5"/>
+                                <line x1="0" y1="310" x2="800" y2="310" stroke="#cbd5e1" stroke-width="8" opacity="0.5"/>
+                                <line x1="0" y1="520" x2="800" y2="520" stroke="#cbd5e1" stroke-width="8" opacity="0.5"/>
+                                <!-- River passing through -->
+                                <path d="M -50,450 C 200,480 350,250 500,280 C 650,310 750,150 850,180" fill="none" stroke="#bae6fd" stroke-width="40" stroke-linecap="round" opacity="0.8"/>
+                                <!-- Neighborhood names -->
+                                <text x="100" y="80" fill="#94a3b8" font-family="Outfit" font-size="14" font-weight="600" opacity="0.8">Greenwood Park</text>
+                                <text x="420" y="150" fill="#94a3b8" font-family="Outfit" font-size="14" font-weight="600" opacity="0.8">Downtown Core</text>
+                                <text x="120" y="380" fill="#94a3b8" font-family="Outfit" font-size="14" font-weight="600" opacity="0.8">West End Residential</text>
+                                <text x="630" y="500" fill="#94a3b8" font-family="Outfit" font-size="14" font-weight="600" opacity="0.8">Riverdale Plaza</text>
+                                <!-- Interactive SVG markers container -->
+                                <g id="mapMarkers"></g>
+                            </svg>
+                            <!-- Mini Popup for Selected Pin -->
+                            <div class="map-popup hidden" id="mapPopup">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Claimed / Active Claims Section (Visible when claims exist) -->
+        <section id="active-claims" class="active-claims-section section-padding hidden">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Your Active Rescues</span>
+                    <h2>Active Claim Tickets</h2>
+                    <p class="section-desc">Present these pickup codes at the respective locations. Please respect the expiration times to prevent food waste.</p>
+                </div>
+                <div class="claims-list-grid" id="claimsListGrid">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Donate Surplus Form Section (Role specific view) -->
+        <section id="donate" class="donate-section section-padding">
+            <div class="container">
+                <div class="donate-split-grid">
+                    <!-- Text Context -->
+                    <div class="donate-info animate-left">
+                        <span class="section-subtitle text-white">Join the Network</span>
+                        <h2 class="text-white">Become a Food Hero</h2>
+                        <p class="text-white-muted">Whether you represent a restaurant, hotel, supermarket, food manufacturing unit, or simply wish to donate clean edible surplus from a private event, your action matters.</p>
+                        
+                        <div class="benefits-list">
+                            <div class="benefit-item">
+                                <div class="benefit-icon"><i class="fa-solid fa-circle-check"></i></div>
+                                <div>
+                                    <h4 class="text-white">Reduce Disposal Costs</h4>
+                                    <p class="text-white-muted">Decrease organic waste handling charges by redirecting edible goods immediately.</p>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon"><i class="fa-solid fa-circle-check"></i></div>
+                                <div>
+                                    <h4 class="text-white">Instant Community Action</h4>
+                                    <p class="text-white-muted">Direct notifications are instantly dispatched to nearby registered NGOs and shelters.</p>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon"><i class="fa-solid fa-circle-check"></i></div>
+                                <div>
+                                    <h4 class="text-white">Detailed Carbon Analytics</h4>
+                                    <p class="text-white-muted">Gain metrics on CO₂ offsets for your corporate social responsibility (CSR) reporting.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CTA to switch modes -->
+                        <div class="donor-view-notice bg-dark-panel">
+                            <p class="text-white"><i class="fa-solid fa-circle-info text-amber"></i> Notice: You are currently viewing in <strong>Recipient Mode</strong>. To create listings, make sure to toggled to Donor Mode.</p>
+                            <button class="btn btn-secondary btn-small" id="btnSwitchToDonor"><i class="fa-solid fa-rotate"></i> Switch to Donor Mode</button>
+                        </div>
+                    </div>
+
+                    <!-- Listing Form -->
+                    <div class="donate-form-container glass-panel animate-right">
+                        <div class="form-header">
+                            <h3><i class="fa-solid fa-circle-plus text-amber"></i> Share Surplus Food</h3>
+                            <p>Fill out the details of the surplus food to share immediately with local shelters.</p>
+                        </div>
+                        
+                        <form id="donationForm" class="donation-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="foodTitle">Food Name / Description *</label>
+                                    <input type="text" id="foodTitle" required placeholder="e.g., Assorted Veggie Sandwiches & Wraps">
+                                </div>
+                            </div>
+
+                            <div class="form-row two-cols">
+                                <div class="form-group">
+                                    <label for="foodCategory">Food Category *</label>
+                                    <select id="foodCategory" required>
+                                        <option value="" disabled selected>Select category</option>
+                                        <option value="cooked">Cooked Meals</option>
+                                        <option value="groceries">Groceries / Raw Ingredients</option>
+                                        <option value="bakery">Bakery & Cafe Goods</option>
+                                        <option value="fresh">Fresh Fruits & Veg</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="dietaryType">Dietary Classification *</label>
+                                    <select id="dietaryType" required>
+                                        <option value="veg">Vegetarian</option>
+                                        <option value="vegan">Vegan</option>
+                                        <option value="nonveg">Non-Veg</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row two-cols">
+                                <div class="form-group">
+                                    <label for="quantity">Quantity (Estimated Servings) *</label>
+                                    <input type="number" id="quantity" required min="1" placeholder="e.g., 15">
+                                </div>
+                                <div class="form-group">
+                                    <label for="expiryHours">Expires In (Hours) *</label>
+                                    <input type="number" id="expiryHours" required min="1" max="72" placeholder="e.g., 3">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="donorName">Business/Donor Name *</label>
+                                    <input type="text" id="donorName" required placeholder="e.g., Green Garden Cafe">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pickupAddress">Pickup Address *</label>
+                                    <input type="text" id="pickupAddress" required placeholder="e.g., 102 Elm St, Downtown Core">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="instructions">Instructions / Notes (Optional)</label>
+                                    <textarea id="instructions" rows="2" placeholder="e.g., Please bring your own container. Ask for Sarah at the counter."></textarea>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full" id="btnSubmitDonation">
+                                <i class="fa-solid fa-circle-check"></i> Post Food Donation
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SDG 2 Goal Context Section -->
+        <section id="sdg-info" class="sdg-info-section section-padding bg-dark text-white">
+            <div class="container">
+                <div class="sdg-grid">
+                    <div class="sdg-graphic-card">
+                        <div class="sdg-color-box">
+                            <span class="sdg-num">Goal 2</span>
+                            <span class="sdg-title">ZERO HUNGER</span>
+                            <div class="sdg-icon"><i class="fa-solid fa-bowl-food"></i></div>
+                            <div class="sdg-waves">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sdg-content-details">
+                        <span class="section-subtitle text-amber">UN Sustainable Development Goals</span>
+                        <h2 class="text-white">Why "Zero Hunger" Matters</h2>
+                        <p class="text-white-muted">UN SDG 2 aims to end hunger, achieve food security, improve nutrition, and promote sustainable agriculture globally. Hunger and malnutrition are major barriers to sustainable development, creating a trap from which people cannot easily escape.</p>
+                        
+                        <div class="sdg-stats-grid">
+                            <div class="sdg-stat-box">
+                                <span class="sdg-stat-val">1/3</span>
+                                <span class="sdg-stat-lbl">Of all food wasted globally</span>
+                            </div>
+                            <div class="sdg-stat-box">
+                                <span class="sdg-stat-val">828M+</span>
+                                <span class="sdg-stat-lbl">People facing daily hunger</span>
+                            </div>
+                            <div class="sdg-stat-box">
+                                <span class="sdg-stat-val">4x</span>
+                                <span class="sdg-stat-lbl">Higher greenhouse emissions from waste</span>
+                            </div>
+                        </div>
+
+                        <div class="sdg-mission">
+                            <h4>Our Contribution to SDG 2</h4>
+                            <p>ShareBite addresses this systemic failure by bridging the gap. By providing local communities with real-time redistribution technology, we eliminate logistical barriers to zero waste, transforming excess carbon-intensive waste into life-saving daily nutrition.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon"><i class="fa-solid fa-bowl-food"></i></div>
+                        <span>Share<span class="logo-highlight">Bite</span></span>
+                    </div>
+                    <p>Building local bridges to end food waste and support nutritional security. Dedicated to United Nations Sustainable Development Goal 2.</p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Quick Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#dashboard">Impact Dashboard</a></li>
+                        <li><a href="#explore">Rescue Food Directory</a></li>
+                        <li><a href="#map-section">Interactive Map</a></li>
+                        <li><a href="#donate">Surplus Sharing Form</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Learn More</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://sdgs.un.org/goals/goal2" target="_blank" rel="noopener"><i class="fa-solid fa-square-arrow-up-right"></i> UN Goal 2 Info</a></li>
+                        <li><a href="#sdg-info">Problem & Context</a></li>
+                        <li><a href="https://github.com" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Open Source Repository</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ShareBite Platform. Developed for the Capstone Web Development Final Project under SDG Goal 2 (Zero Hunger).</p>
+                <p class="footer-credits">Designed with <i class="fa-solid fa-heart text-amber"></i> for a sustainable future.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
