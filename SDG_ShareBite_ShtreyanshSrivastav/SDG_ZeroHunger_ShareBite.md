@@ -99,19 +99,38 @@ Upon claiming food, recipients receive a visual ticket styled as a printable cou
 
 ## 6. Project Screenshots (Proof of Work)
 
-*Below are descriptions of key user interfaces implemented in the application:*
+*Below are descriptions and screenshots of key user interfaces implemented in the application:*
 
 1. **Impact Dashboard & Hero Interface:** 
-   - A modern hero header introducing the project's alignment with UN SDG 2, accompanied by the primary KPIs (Total Meals Shared: 14,280+, CO₂ Offset: 35,700kg, 186 Partners).
-2. **Food Marketplace & Filtering:**
-   - Active listings showing category badges (e.g., "bakery", "cooked meals") and countdown timers (e.g., "1h 45m left") in a clean, grid card layout.
-3. **Simulated Live Map Interface:**
-   - An SVG map displaying streets, rivers, and parks with pulsating green donor pins showing active meal postings nearby.
-4. **Donation Posting Form:**
-   - A glassmorphic form styled in dark mode where restaurants can post details of food surpluses.
-5. **Claim Verification Ticket:**
-   - The active pickup slip detailing the mock QR code, pick-up instructions, and confirmation code generated upon claim action.
+   - **Recipient View:** A modern hero header introducing the project's alignment with UN SDG 2, showing the primary KPIs (Total Meals Shared: 14,280+, CO₂ Offset: 35,700kg, 186 Partners) under Shelter / Recipient Mode.
+     
+     ![Impact Dashboard & Hero Interface (Recipient Mode)](screenshots/screenshot_page_1.png)
+     
+   - **Donor Mode Switcher:** Shows the layout state when switched to Restaurant / Donor view, highlighting the active transition with a success toast notification.
+     
+     ![Impact Dashboard & Hero Interface (Donor Mode Toggled)](screenshots/screenshot_page_2.png)
 
+2. **Food Marketplace & Filtering:**
+   - Displays the listings layout with category badges (e.g., "bakery", "cooked meals") and countdown timers (e.g., "1h 45m left") in a clean, grid card layout, alongside filters for diet and food type.
+     
+     ![Food Marketplace & Filtering](screenshots/screenshot_page_3.png)
+     
+     *Alternative/scrolled views showing category filters and hover interactions:*
+     
+     ![Food Marketplace & Filtering (Scrolled view)](screenshots/screenshot_page_4.png)
+     
+     ![Food Marketplace & Filtering (Active hover states)](screenshots/screenshot_page_6.png)
+
+3. **Simulated Live Map Interface:**
+   - A custom SVG map reflecting nearby active food pins with pulsating green indicators, alongside listings details in a split-grid container.
+     
+     ![Simulated Live Map Interface](screenshots/screenshot_page_5.png)
+
+4. **Donation Posting Form:**
+   - A glassmorphic form styled in dark mode where restaurants can post details of food surpluses (accessible under the Restaurant / Donor dashboard mode).
+
+5. **Claim Verification Ticket:**
+   - The active pickup slip detailing the mock QR code, pickup instructions, and verification code generated dynamically upon claiming an item.
 ---
 
 ## 7. Open Source Repository
