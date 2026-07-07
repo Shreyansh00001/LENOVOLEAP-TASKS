@@ -116,7 +116,7 @@ Upon claiming food, recipients receive a visual ticket styled as a printable cou
 
 ## 7. Open Source Repository
 
-- **GitHub Repository Link:** [https://github.com/Shreyansh00001/ShareBite-ZeroHunger-SDG2](https://github.com/Shreyansh00001/ShareBite-ZeroHunger-SDG2) 
+- **GitHub Repository Link:** [https://github.com/Shreyansh00001/LENOVOLEAP-TASKS/blob/main/SDG_ShareBite_ShtreyanshSrivastav/](https://github.com/Shreyansh00001/LENOVOLEAP-TASKS/blob/main/SDG_ShareBite_ShtreyanshSrivastav/) 
 - **Local Path:** `c:/Users/ytale/Desktop/LENOVO LEAP/webdev/`
 
 ---
